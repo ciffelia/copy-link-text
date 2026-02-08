@@ -1,5 +1,8 @@
 {
   "contextMenuItemLink": {
     "message": "Copy Link T&ext"
+  },
+  "contextMenuItemMarkdown": {
+    "message": "Copy Link as &Markdown"
   }
 }

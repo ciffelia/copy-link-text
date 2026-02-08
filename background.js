@@ -1,7 +1,7 @@
 "use strict";
 
 browser.menus.onClicked.addListener(async (info, tab) => {
-  if (info.menuItemId !== "copy-link-text") {
+  if (info.menuItemId !== "copy-link-text" && info.menuItemId !== "copy-link-text-markdown") {
     return;
   }
 
@@ -47,7 +47,12 @@ browser.menus.onClicked.addListener(async (info, tab) => {
     }
   }
 
-  navigator.clipboard.writeText(linkText).catch(error => {
+  let textToCopy = linkText;
+  if (info.menuItemId === "copy-link-text-markdown") {
+    textToCopy = `[${linkText}](${info.linkUrl})`;
+  }
+
+  navigator.clipboard.writeText(textToCopy).catch(error => {
     console.error("Failed to copy the link text.", error);
   });
 });
@@ -62,7 +67,12 @@ browser.menus.onShown.addListener((info, tab) => {
       id: "copy-link-text",
       title: browser.i18n.getMessage("contextMenuItemLink"),
       contexts: ["link"],
-    },
-    () => browser.menus.refresh());
+    });
+    browser.menus.create({
+      id: "copy-link-text-markdown",
+      title: browser.i18n.getMessage("contextMenuItemMarkdown"),
+      contexts: ["link"],
+    });
+    browser.menus.refresh();
   }
 });
