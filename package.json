@@ -2,5 +2,12 @@
   "name": "copy-link-text",
   "version": "0.0.0",
   "private": true,
+  "scripts": {
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.28.0"
+  },
   "packageManager": "pnpm@10.28.2"
 }
