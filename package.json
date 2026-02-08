@@ -2,9 +2,16 @@
   "name": "copy-link-text",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
+    "build": "tsup",
+    "watch": "tsup --watch",
     "format": "oxfmt",
     "format:check": "oxfmt --check"
+  },
+  "dependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "~5.9.3"
   },
   "devDependencies": {
     "oxfmt": "^0.28.0"
