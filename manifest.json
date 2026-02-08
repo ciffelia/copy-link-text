@@ -7,7 +7,7 @@
 
   "applications": {
     "gecko": {
-      "id": "{b144be59-6bdc-41e0-9141-9f8d00373d93}",
+      "id": "{dfa14a84-8826-4d0a-8468-545b801c4c40}",
       "strict_min_version": "106.0"
     }
   },
